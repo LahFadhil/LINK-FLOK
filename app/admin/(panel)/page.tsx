@@ -1,13 +1,13 @@
 'use client'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { GripVertical, Pencil, Plus, Star, Trash2 } from 'lucide-react'
-import ImageField from '@/components/ImageField'
-import Modal from '@/components/Modal'
-import { api } from '@/lib/client/api'
-import { moved, useAction, useSortable } from '@/lib/client/hooks'
-import { ICON_OPTIONS } from '@/lib/icons'
-import { fromLocalInput, toLocalInput } from '@/lib/portal'
-import type { Link, LinkGroup } from '@/lib/types'
+import ImageField from '@/frontend/components/admin/ImageField'
+import Modal from '@/frontend/components/ui/Modal'
+import { api } from '@/frontend/lib/api'
+import { moved, useAction, useSortable } from '@/frontend/lib/hooks'
+import { ICON_OPTIONS } from '@/frontend/lib/icons'
+import { fromLocalInput, toLocalInput } from '@/frontend/lib/portal'
+import type { Link, LinkGroup } from '@/shared/types'
 
 type Draft = Omit<Link, 'starts_at' | 'ends_at'> & { starts: string; ends: string }
 const iso = (ms: number | null) => (ms ? new Date(ms).toISOString() : null)

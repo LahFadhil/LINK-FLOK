@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
-import { api } from '@/lib/client/api'
+import { api } from '@/frontend/lib/api'
 
 export default function RecordView() {
   const sent = useRef(false)

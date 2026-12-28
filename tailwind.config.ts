@@ -2,7 +2,7 @@ import type { Config } from 'tailwindcss'
 
 // Token desain Floknet: warna logo (cyan + biru tua), netral terang, sudut membulat 12–16 px.
 export default {
-  content: ['./app/**/*.tsx', './components/**/*.tsx'],
+  content: ['./app/**/*.tsx', './frontend/**/*.tsx'],
   theme: {
     container: { center: true, padding: { DEFAULT: '1.25rem', lg: '2rem' }, screens: { '2xl': '1240px' } },
     extend: {

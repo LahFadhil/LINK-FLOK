@@ -1,4 +1,4 @@
-import { query } from '@/lib/server/db'
+import { query } from '@/backend/core/db'
 
 export async function GET(req: Request) {
   const [m] = await query<{ data: Buffer; mime: string }>(`SELECT data, mime FROM media WHERE path = $1 AND data IS NOT NULL`, [new URL(req.url).pathname])

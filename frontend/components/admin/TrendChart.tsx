@@ -1,7 +1,7 @@
 'use client'
 // Grafik garis harian: dua seri pada satu sumbu, dengan penunjuk dan tabel.
 import { useState, type PointerEvent } from 'react'
-import type { Stats } from '@/lib/types'
+import type { Stats } from '@/shared/types'
 
 const SERIES = [
   { key: 'views', label: 'Kunjungan', color: '#0284C7' },

@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs'
 import { remove, save } from './content'
-import { pool, query } from './db'
-import { allow, body, fail, issueToken, json, type Session } from './http'
+import { pool, query } from '../core/db'
+import { allow, body, fail, issueToken, json, type Session } from '../core/http'
 
 const COLS = 'id, username, email, role, created_at, updated_at'
 // bcrypt hanya membaca 72 byte pertama.

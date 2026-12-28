@@ -10,7 +10,10 @@ const fail = (msg) => {
   process.exit(1)
 }
 
-if (VERCEL) {
+// Database selain di komputer ini dianggap publik: password bawaan tidak boleh dipakai.
+const remote = !!DATABASE_URL && !["localhost", "127.0.0.1"].includes(new URL(DATABASE_URL).hostname)
+
+if (VERCEL || remote) {
   if (!DATABASE_URL) fail('DATABASE_URL belum diisi.')
   if (JWT_SECRET.length < 32) fail('JWT_SECRET wajib diisi string acak minimal 32 karakter.')
   if (ADMIN_PASSWORD.length < 10) fail('ADMIN_PASSWORD wajib diisi minimal 10 karakter.')
@@ -18,8 +21,8 @@ if (VERCEL) {
 
 const client = new pg.Client({ connectionString: DATABASE_URL || 'postgres://floknet_link:floknet_link_dev@127.0.0.1:5435/floknet_link' })
 await client.connect()
-for (const name of readdirSync('db/migrations').sort()) {
-  await client.query(readFileSync(`db/migrations/${name}`, 'utf8'))
+for (const name of readdirSync('backend/database/migrations').sort()) {
+  await client.query(readFileSync(`backend/database/migrations/${name}`, 'utf8'))
 }
 await client.query(
   `INSERT INTO admin_users (username, email, password_hash, role) VALUES ($1, $2, $3, 'super_admin') ON CONFLICT DO NOTHING`,

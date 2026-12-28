@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import sharp from 'sharp'
-import { query } from './db'
-import { fail, json, type Session } from './http'
+import { query } from '../core/db'
+import { fail, json, type Session } from '../core/http'
 
 const MAX = 2 * 1024 * 1024
 const TYPES: Record<string, string> = { jpeg: 'jpg', png: 'png', webp: 'webp' }

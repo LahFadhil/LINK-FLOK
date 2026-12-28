@@ -1,10 +1,10 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { Download } from 'lucide-react'
-import TrendChart from '@/components/TrendChart'
-import { api, download } from '@/lib/client/api'
-import { useAction } from '@/lib/client/hooks'
-import type { Stats } from '@/lib/types'
+import TrendChart from '@/frontend/components/admin/TrendChart'
+import { api, download } from '@/frontend/lib/api'
+import { useAction } from '@/frontend/lib/hooks'
+import type { Stats } from '@/shared/types'
 
 export default function StatsPage() {
   const [days, setDays] = useState(7)

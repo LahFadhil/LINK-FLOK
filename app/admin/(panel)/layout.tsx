@@ -3,9 +3,9 @@ import { useEffect, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { BarChart3, ExternalLink, KeyRound, Link as LinkIcon, LogOut, Palette, UserCircle, UserCog } from 'lucide-react'
-import { clearSession, getAdmin, getToken } from '@/lib/client/api'
-import { AdminContext } from '@/lib/client/admin'
-import type { AdminInfo } from '@/lib/types'
+import { clearSession, getAdmin, getToken } from '@/frontend/lib/api'
+import { AdminContext } from '@/frontend/lib/admin'
+import type { AdminInfo } from '@/shared/types'
 
 const MENU = [
   { href: '/admin', label: 'Tautan', title: 'Tautan', icon: LinkIcon },

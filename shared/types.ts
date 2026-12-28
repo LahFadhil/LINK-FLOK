@@ -13,6 +13,8 @@ export interface Theme {
   title?: string
   background?: string
   button_shape?: '' | 'rounded' | 'pill' | 'square'
+  /** Urutan blok halaman publik: 'socials', 'featured', 'video', 'group:{id}' (0 = Lainnya). */
+  order?: string[]
 }
 
 export interface Profile {

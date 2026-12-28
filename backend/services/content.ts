@@ -1,6 +1,6 @@
-import { pool, query } from './db'
-import { body, fail, json } from './http'
-import { normalizePhone, slugify, validColor, validImage, validURL, validYoutube } from './validate'
+import { pool, query } from '../core/db'
+import { body, fail, json } from '../core/http'
+import { normalizePhone, slugify, validColor, validImage, validURL, validYoutube } from '../core/validate'
 
 const PLATFORMS = ['instagram', 'youtube', 'pinterest', 'tiktok', 'facebook', 'linkedin', 'whatsapp', 'website']
 type Table = 'links' | 'link_groups' | 'socials'
@@ -104,7 +104,9 @@ export async function saveProfile(req: Request) {
     if (c && !validColor(c)) fail(400, `Warna ${label} tidak valid.`)
   }
   if (!['', 'rounded', 'pill', 'square'].includes(t.button_shape || '')) fail(400, 'Bentuk tombol tidak valid.')
-  const theme = { accent: t.accent, title: t.title, background: t.background, button_shape: t.button_shape }
+  const order = t.order ?? []
+  if (!Array.isArray(order) || order.length > 100 || !order.every((k) => /^(socials|featured|video|group:\d{1,15})$/.test(k))) fail(400, 'Urutan isi halaman tidak valid.')
+  const theme = { accent: t.accent, title: t.title, background: t.background, button_shape: t.button_shape, order }
   return save(
     `UPDATE profile SET name = $1, bio = $2, logo = $3, whatsapp = $4, wa_message = $5, video_url = $6, theme = $7, updated_at = now()
      WHERE id = 1 RETURNING *`,

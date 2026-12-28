@@ -1,7 +1,7 @@
-import type { Portal } from '@/lib/types'
-import { pool, query } from './db'
-import { allow, body, clientIp, fail, hmac, json } from './http'
-import { deviceOf, hostOf, slugify, withWAMessage } from './validate'
+import type { Portal } from '@/shared/types'
+import { pool, query } from '../core/db'
+import { allow, body, clientIp, fail, hmac, json } from '../core/http'
+import { deviceOf, hostOf, slugify, withWAMessage } from '../core/validate'
 
 // Tautan yang boleh tampil: aktif dan berada dalam jadwalnya.
 const LIVE = `is_published AND (starts_at IS NULL OR starts_at <= now()) AND (ends_at IS NULL OR ends_at > now())`

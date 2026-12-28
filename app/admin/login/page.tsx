@@ -1,9 +1,9 @@
 'use client'
 import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import { api, setSession } from '@/lib/client/api'
-import { useAction } from '@/lib/client/hooks'
-import type { AdminInfo } from '@/lib/types'
+import { api, setSession } from '@/frontend/lib/api'
+import { useAction } from '@/frontend/lib/hooks'
+import type { AdminInfo } from '@/shared/types'
 
 export default function LoginPage() {
   const router = useRouter()

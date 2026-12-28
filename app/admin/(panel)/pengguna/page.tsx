@@ -1,11 +1,11 @@
 'use client'
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { Pencil, Plus, Trash2 } from 'lucide-react'
-import Modal from '@/components/Modal'
-import { useAdmin } from '@/lib/client/admin'
-import { api } from '@/lib/client/api'
-import { useAction } from '@/lib/client/hooks'
-import type { AdminInfo } from '@/lib/types'
+import Modal from '@/frontend/components/ui/Modal'
+import { useAdmin } from '@/frontend/lib/admin'
+import { api } from '@/frontend/lib/api'
+import { useAction } from '@/frontend/lib/hooks'
+import type { AdminInfo } from '@/shared/types'
 
 type Draft = AdminInfo & { password: string }
 

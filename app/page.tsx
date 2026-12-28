@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import PortalContent from '@/components/PortalContent'
-import RecordView from '@/components/RecordView'
-import ShareButton from '@/components/ShareButton'
-import { themeVars } from '@/lib/portal'
-import { getPortal } from '@/lib/server/public'
+import PortalContent from '@/frontend/components/portal/PortalContent'
+import RecordView from '@/frontend/components/portal/RecordView'
+import ShareButton from '@/frontend/components/portal/ShareButton'
+import { themeVars } from '@/frontend/lib/portal'
+import { getPortal } from '@/backend/services/public'
 
 // Selalu dirender dari database agar perubahan admin langsung tampil.
 export const dynamic = 'force-dynamic'

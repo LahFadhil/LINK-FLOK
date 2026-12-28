@@ -17,6 +17,23 @@ npm run dev              # http://localhost:5174
 
 Panel admin: <http://localhost:5174/admin>, masuk dengan `admin` / `admin123`. Segera ganti di menu Akun.
 
+## Struktur folder
+
+```
+app/        halaman dan rute Next.js (hanya pintu masuk)
+frontend/   yang berjalan di browser dan tampilan
+  components/admin    komponen panel admin
+  components/portal   komponen halaman publik
+  components/ui       komponen umum
+  lib                 pemanggil API, hooks, ikon, tema
+backend/    yang berjalan di server
+  router.ts           daftar rute API dan hak akses
+  services            konten, unggah, publik, statistik, pengguna
+  core                koneksi database, sesi, validasi
+  database            migrasi SQL dan skripnya
+shared/     tipe data yang dipakai keduanya
+```
+
 ## Memasang di Vercel
 
 1. **GitHub**: buat repo **privat** kosong, lalu `git remote add origin <alamat repo>` dan `git push -u origin main`.

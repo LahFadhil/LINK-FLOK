@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { Copy, Download, Share2 } from 'lucide-react'
-import Modal from './Modal'
+import Modal from '../ui/Modal'
 
 function ShareModal({ onClose }: { onClose: () => void }) {
   const url = window.location.origin + '/'

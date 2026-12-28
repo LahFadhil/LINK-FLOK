@@ -1,11 +1,11 @@
 'use client'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { GripVertical, Plus, Trash2 } from 'lucide-react'
-import ImageField from '@/components/ImageField'
-import { api } from '@/lib/client/api'
-import { moved, useAction, useSortable } from '@/lib/client/hooks'
-import { PLATFORMS } from '@/lib/portal'
-import type { Profile, Social } from '@/lib/types'
+import ImageField from '@/frontend/components/admin/ImageField'
+import { api } from '@/frontend/lib/api'
+import { moved, useAction, useSortable } from '@/frontend/lib/hooks'
+import { PLATFORMS } from '@/frontend/lib/portal'
+import type { Profile, Social } from '@/shared/types'
 
 type Row = Social & { key: number }
 

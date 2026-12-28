@@ -1,8 +1,8 @@
 'use client'
 import { useState, type FormEvent } from 'react'
-import { useAdmin } from '@/lib/client/admin'
-import { api } from '@/lib/client/api'
-import { useAction } from '@/lib/client/hooks'
+import { useAdmin } from '@/frontend/lib/admin'
+import { api } from '@/frontend/lib/api'
+import { useAction } from '@/frontend/lib/hooks'
 
 export default function AccountPage() {
   const me = useAdmin()

@@ -1,8 +1,8 @@
 'use client'
 import type { ChangeEvent } from 'react'
 import { ImagePlus, Trash2 } from 'lucide-react'
-import { api } from '@/lib/client/api'
-import { useAction } from '@/lib/client/hooks'
+import { api } from '@/frontend/lib/api'
+import { useAction } from '@/frontend/lib/hooks'
 
 export default function ImageField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   const { busy, error, run } = useAction()
@@ -23,7 +23,7 @@ export default function ImageField({ label, value, onChange }: { label: string; 
     <div>
       <span className="field-label">{label}</span>
       <div className="flex items-center gap-3">
-        {value && <img src={value} alt="" className="h-16 w-24 rounded-btn border border-surface-line object-contain" />}
+        {value && <img src={value} alt="" className="h-16 w-40 object-contain" />}
         <label className="btn-outline btn-sm cursor-pointer focus-within:ring-2 focus-within:ring-navy-800">
           <ImagePlus size={15} />{busy ? 'Mengunggah…' : value ? 'Ganti' : 'Unggah gambar'}
           <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={busy} onChange={upload} />
