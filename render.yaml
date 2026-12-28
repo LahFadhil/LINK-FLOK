@@ -1,0 +1,31 @@
+# API Go di Render (paket gratis). DATABASE_URL dan ADMIN_PASSWORD diisi di dashboard Render.
+services:
+  - type: web
+    name: floknet-link-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /ping
+    envVars:
+      - key: PORT
+        value: "8081"
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_EMAIL
+        value: admin@floknet.id
+      - key: REQUIRE_SECURE
+        value: "true"
+      - key: MEDIA_STORE
+        value: db
+      - key: CLIENT_IP_HEADER
+        value: X-Nf-Client-Connection-Ip
+      - key: TZ
+        value: Asia/Jakarta

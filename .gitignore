@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+*.local
+.env
+backend/bin/
+backend/*.exe
+backend/uploads/
+backup/
+.vite-ssg-temp/
