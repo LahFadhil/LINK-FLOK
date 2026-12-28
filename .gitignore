@@ -1,9 +1,8 @@
 node_modules/
-frontend/dist/
-*.local
+.next/
+next-env.d.ts
+*.tsbuildinfo
 .env
-backend/bin/
-backend/*.exe
-backend/uploads/
+.env*.local
+.vercel/
 backup/
-.vite-ssg-temp/

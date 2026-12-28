@@ -1,4 +1,4 @@
-# Project Docker tersendiri: tidak berbagi container, jaringan, database, atau volume dengan website floknet-web.
+# Database untuk pengembangan lokal. Project tersendiri, terpisah dari website floknet-web.
 name: floknet-link
 
 services:
@@ -7,44 +7,14 @@ services:
     container_name: floknet-link-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-floknet_link}
-      POSTGRES_USER: ${POSTGRES_USER:-floknet_link}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-floknet_link_dev}
+      POSTGRES_DB: floknet_link
+      POSTGRES_USER: floknet_link
+      POSTGRES_PASSWORD: floknet_link_dev
       TZ: Asia/Jakarta
     ports:
-      # Hanya bisa diakses dari komputer ini. Port 5435 agar tidak bentrok dengan proyek lain.
-      - "127.0.0.1:${DB_PORT:-5435}:5432"
+      - "127.0.0.1:5435:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-floknet_link} -d ${POSTGRES_DB:-floknet_link}"]
-      interval: 5s
-      timeout: 3s
-      retries: 12
-
-  api:
-    build: ./backend
-    container_name: floknet-link-api
-    restart: unless-stopped
-    environment:
-      PORT: 8081
-      DATABASE_URL: postgres://${POSTGRES_USER:-floknet_link}:${POSTGRES_PASSWORD:-floknet_link_dev}@db:5432/${POSTGRES_DB:-floknet_link}?sslmode=disable
-      JWT_SECRET: ${JWT_SECRET:-floknet-link-dev-secret-change-me}
-      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
-      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@floknet.id}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5174,http://localhost:4174}
-      UPLOAD_DIR: /app/uploads
-      MEDIA_STORE: ${MEDIA_STORE:-}
-      TZ: Asia/Jakarta
-    ports:
-      - "127.0.0.1:${API_PORT:-8081}:8081"
-    volumes:
-      - uploads:/app/uploads
-    depends_on:
-      db:
-        condition: service_healthy
 
 volumes:
   pgdata:
-  uploads:
