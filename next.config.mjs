@@ -6,6 +6,8 @@ const headers = [
 ]
 
 export default {
+  // Build mandiri untuk image Docker; biarkan Vercel memakai output bawaannya.
+  output: process.env.VERCEL ? undefined : 'standalone',
   poweredByHeader: false,
   headers: async () => [{ source: '/:path*', headers }]
 }

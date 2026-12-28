@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.env
+.env.*
+backup
+.vercel
+.neon
+*.tsbuildinfo
+*.log
+coverage
+README.md
+PRD*.md
+AGENTS.md
+CLAUDE.md

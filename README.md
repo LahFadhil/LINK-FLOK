@@ -4,18 +4,80 @@ Halaman tautan resmi Floknet (gaya Linktree) dengan panel admin. **Next.js** (Re
 
 Versi sebelumnya (Vue + Go) tersimpan di branch git `vue-go`.
 
-## Menjalankan di komputer
+## Deploy dengan Docker (produksi)
 
-Nyalakan Docker Desktop, lalu:
+Project Docker `floknet-link` menjalankan `web` (Next.js) dan `db` (PostgreSQL 16) secara terpisah dari project lain. Volume `pgdata` menyimpan database dan gambar di dalam tabel `media`, sehingga data tetap ada saat container dibuat ulang.
 
-```powershell
-docker compose up -d     # database di :5435 (terpisah dari website floknet-web)
+1. Siapkan `.env` (jangan timpa `.env` yang sudah berisi data produksi):
+
+   ```bash
+   cp .env.example .env
+   openssl rand -hex 32   # isi hasilnya ke JWT_SECRET
+   openssl rand -hex 24   # isi hasilnya ke POSTGRES_PASSWORD, lalu samakan di DATABASE_URL
+   ```
+
+   Isi `ADMIN_PASSWORD` minimal 10 karakter dan biarkan tetap terisi (dipakai saat akun admin pertama dibuat serta divalidasi saat migrasi). Set `SITE_URL` sesuai alamat publik, misalnya `https://link.floknet.id`. Gunakan password database berupa hex/alphanumeric agar tidak perlu URL-encoding di `DATABASE_URL`.
+
+2. Build dan jalankan semua service:
+
+   ```bash
+   docker compose up -d --build
+   docker compose ps
+   curl http://127.0.0.1:5174/api/v1/health
+   ```
+
+   Web hanya listen di `127.0.0.1:5174` dan database di `127.0.0.1:5435`. Arahkan reverse proxy Nginx/Caddy ke `http://127.0.0.1:5174`; contoh server block Nginx:
+
+   ```nginx
+   server {
+       listen 8082;
+       server_name _;
+       client_max_body_size 10M;
+
+       location / {
+           proxy_pass http://127.0.0.1:5174;
+           proxy_set_header Host $http_host;
+           proxy_set_header X-Real-IP $remote_addr;
+           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+           proxy_set_header X-Forwarded-Proto $scheme;
+       }
+   }
+   ```
+
+3. Migrasi dijalankan otomatis saat image di-build dan setiap container web start. Setelah container sehat, buka `/admin` dan segera ganti password melalui menu Akun. `ADMIN_PASSWORD` di `.env` tidak menimpa password akun yang sudah ada.
+
+### Operasional Docker
+
+```bash
+docker compose logs -f web                 # log aplikasi
+docker compose ps                          # status dan healthcheck
+docker compose up -d --build               # deploy ulang setelah kode/.env diperbarui
+docker compose restart web                 # restart aplikasi saja
+docker compose down                        # stop container (data pgdata tetap tersimpan)
+```
+
+Backup database dari container PostgreSQL (jalankan dari folder project):
+
+```bash
+mkdir -p backup
+docker compose exec -T db pg_dump -U floknet_link -d floknet_link --no-owner --no-privileges > "backup/floknet_link-$(date +%Y%m%d-%H%M%S).sql"
+```
+
+Untuk me-restore ke database Docker yang masih kosong: `cat backup/nama-file.sql | docker compose exec -T db psql -U floknet_link -d floknet_link -v ON_ERROR_STOP=1`.
+
+## Menjalankan untuk pengembangan lokal
+
+Hanya database yang perlu dijalankan lewat Docker supaya port `5174` di komputer dipakai `next dev`:
+
+```bash
+docker compose up -d db  # database di 127.0.0.1:5435 (terpisah dari floknet-web)
+cp .env.example .env     # lewati jika .env sudah ada
 npm install              # sekali saja
 npm run db:migrate       # buat tabel dan akun admin
 npm run dev              # http://localhost:5174
 ```
 
-Panel admin: <http://localhost:5174/admin>, masuk dengan `admin` / `admin123`. Segera ganti di menu Akun.
+Panel admin: <http://localhost:5174/admin>. Jika memakai `.env.example` apa adanya untuk pengembangan lokal, masuk dengan `admin` / `ganti-password-admin`. Segera ganti di menu Akun.
 
 ## Struktur folder
 
@@ -65,7 +127,10 @@ Database online mulai dari contoh awal; data di komputer tidak ikut pindah. Pake
 
 ## Verifikasi
 
-```powershell
+```bash
 npm test
-npm run build   # butuh database menyala
+docker compose config --quiet
+docker compose build web
 ```
+
+`npm run build` juga tetap menjalankan migrasi database terlebih dahulu sesuai konfigurasi proyek.

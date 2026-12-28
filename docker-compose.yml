@@ -1,4 +1,4 @@
-# Database untuk pengembangan lokal. Project tersendiri, terpisah dari website floknet-web.
+# Project Docker tersendiri (db :5435, web :5174), terpisah dari floknet-web.
 name: floknet-link
 
 services:
@@ -7,14 +7,54 @@ services:
     container_name: floknet-link-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: floknet_link
-      POSTGRES_USER: floknet_link
-      POSTGRES_PASSWORD: floknet_link_dev
+      POSTGRES_DB: ${POSTGRES_DB:-floknet_link}
+      POSTGRES_USER: ${POSTGRES_USER:-floknet_link}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-floknet_link_dev}
       TZ: Asia/Jakarta
     ports:
       - "127.0.0.1:5435:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        SITE_URL: ${SITE_URL:-}
+    image: floknet-link-web:latest
+    container_name: floknet-link-web
+    init: true
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 5174
+      HOSTNAME: 0.0.0.0
+      # Di dalam jaringan Compose, database dijangkau lewat nama service "db".
+      DATABASE_URL: postgresql://${POSTGRES_USER:-floknet_link}:${POSTGRES_PASSWORD:-floknet_link_dev}@db:5432/${POSTGRES_DB:-floknet_link}
+      JWT_SECRET: ${JWT_SECRET:-}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@floknet.id}
+      SITE_URL: ${SITE_URL:-}
+      TZ: Asia/Jakarta
+    ports:
+      - "127.0.0.1:5174:5174"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5174/api/v1/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
 
 volumes:
   pgdata:
